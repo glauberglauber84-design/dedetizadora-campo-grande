@@ -39,15 +39,13 @@ const localBusiness = {
   "@id": `${siteConfig.url.replace(/\/$/, '')}#business`,
   "name": siteConfig.nome,
   "url": siteConfig.url,
-  "telephone": siteConfig.whatsapp,
+  "telephone": `+${siteConfig.whatsappNumero}`,
   "image": `${siteConfig.url}/og-default.jpg`,
   "priceRange": "$$",
   "address": {
     "@type": "PostalAddress",
-    "streetAddress": siteConfig.endereco.rua,
     "addressLocality": siteConfig.endereco.cidade,
     "addressRegion": siteConfig.endereco.estado,
-    "postalCode": siteConfig.endereco.cep,
     "addressCountry": "BR"
   },
   "geo": {
@@ -92,6 +90,14 @@ const allJsonLd = includeDefaultLocalBusiness
       noindex={noindex}
       jsonLd={allJsonLd}
     />
+    {siteConfig.cloudflareAnalyticsToken && (
+      <script
+        is:inline
+        type="module"
+        src="https://static.cloudflareinsights.com/beacon.min.js"
+        data-cf-beacon={JSON.stringify({ token: siteConfig.cloudflareAnalyticsToken })}
+      ></script>
+    )}
   </head>
   <body class="flex min-h-screen flex-col bg-white font-sans text-slate-900 antialiased">
     <a href="#conteudo" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-primary-900 focus:px-4 focus:py-2 focus:text-white">

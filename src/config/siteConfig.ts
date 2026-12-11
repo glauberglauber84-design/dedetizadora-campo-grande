@@ -1,21 +1,22 @@
-const whatsappNumero = "5567999999999";
+const whatsappNumero = "5567999100333";
 const whatsappMensagemPadrao = "Olá! Vim do site Dedetização em Campo Grande-MS. Gostaria de solicitar um orçamento.";
 
 export const siteConfig = {
   nome: "Dedetizadora Campo Grande",
-  whatsapp: "(67) 99999-9999",
+  // Número não aparece como texto no site (mesmo número em vários sites): só botões WhatsApp/ligar
+  telefoneLink: `tel:+${whatsappNumero}`,
+  whatsappNumero,
   whatsappMensagemPadrao,
   whatsappLink: `https://wa.me/${whatsappNumero}?text=${encodeURIComponent(whatsappMensagemPadrao)}`,
+  // Atendimento a domicílio (sem endereço físico público): só cidade/UF
   endereco: {
-    rua: "Rua Exemplo, 456",
-    bairro: "Jardim dos Estados",
     cidade: "Campo Grande",
-    estado: "MS",
-    cep: "79000-000"
+    estado: "MS"
   },
-  enderecoCompleto: "Rua Exemplo, 456 — Jardim dos Estados, Campo Grande — MS, CEP 79000-000",
   corPrimaria: "#1b5e20",
   url: "https://dedetizacaocampograndems.com.br",
+  // Token público do Cloudflare Web Analytics, definido no ambiente de build.
+  cloudflareAnalyticsToken: import.meta.env.PUBLIC_CLOUDFLARE_ANALYTICS_TOKEN?.trim() ?? "",
   // Lat/Long aproximada do centro de Campo Grande/MS (placeholder razoável)
   geo: {
     latitude: -20.4697,

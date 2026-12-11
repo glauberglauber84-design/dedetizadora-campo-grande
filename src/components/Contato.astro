@@ -11,8 +11,7 @@ const {
   descricao = "Envie sua mensagem — o botão abre direto no WhatsApp com o texto pré-preenchido."
 } = Astro.props;
 
-// Extrai só os dígitos pra montar o link wa.me no submit
-const waNumber = siteConfig.whatsappLink.replace(/\D/g, '');
+const waNumber = siteConfig.whatsappNumero;
 ---
 <section id="contato" class="mx-auto max-w-4xl px-4 py-12 sm:px-6 sm:py-16">
   <div class="mx-auto max-w-prose text-center">
@@ -51,7 +50,7 @@ const waNumber = siteConfig.whatsappLink.replace(/\D/g, '');
         required
         autocomplete="tel"
         inputmode="tel"
-        placeholder="(67) 99999-9999"
+        placeholder="Digite seu telefone com DDD"
         class="mt-2 block w-full min-h-12 rounded-md border border-slate-300 bg-white px-3 py-2 text-base text-slate-900 shadow-sm focus:border-primary-900 focus:outline-none focus:ring-2 focus:ring-primary-900"
       />
     </div>

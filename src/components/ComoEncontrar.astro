@@ -7,7 +7,7 @@ interface Props {
 
 const { cidade } = Astro.props;
 
-const enderecoBusca = `${siteConfig.endereco.rua}, ${siteConfig.endereco.bairro}, ${siteConfig.endereco.cidade} ${siteConfig.endereco.estado}`;
+const enderecoBusca = `${cidade ?? siteConfig.endereco.cidade}, ${siteConfig.endereco.estado}`;
 const mapsEmbed = `https://www.google.com/maps?q=${encodeURIComponent(enderecoBusca)}&output=embed`;
 const mapsLink = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(enderecoBusca)}`;
 ---
@@ -16,7 +16,7 @@ const mapsLink = `https://www.google.com/maps/search/?api=1&query=${encodeURICom
     <h2 class="text-3xl font-bold text-slate-900 sm:text-4xl">Como nos encontrar</h2>
     <p class="mt-4 text-base text-slate-700">
       Atendemos presencialmente {cidade ? `${cidade} e região` : 'Campo Grande e toda região metropolitana'}.
-      Pode nos visitar ou falar direto no WhatsApp.
+      Vamos até você: é só chamar no WhatsApp.
     </p>
   </div>
 
@@ -24,7 +24,7 @@ const mapsLink = `https://www.google.com/maps/search/?api=1&query=${encodeURICom
     <div class="aspect-video overflow-hidden rounded-xl border border-slate-200 shadow-sm">
       <iframe
         src={mapsEmbed}
-        title={`Mapa: ${siteConfig.enderecoCompleto}`}
+        title={`Mapa: ${enderecoBusca}`}
         loading="lazy"
         referrerpolicy="no-referrer-when-downgrade"
         allowfullscreen
@@ -40,9 +40,8 @@ const mapsLink = `https://www.google.com/maps/search/?api=1&query=${encodeURICom
             <path fill-rule="evenodd" d="M11.5 2a7.5 7.5 0 0 0-7.5 7.5c0 5.9 7 11.8 7.3 12.1a.75.75 0 0 0 .9 0C12.5 21.3 19.5 15.4 19.5 9.5A7.5 7.5 0 0 0 11.5 2Zm.5 10a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5Z" clip-rule="evenodd"/>
           </svg>
           <div>
-            <dt class="font-semibold text-slate-900">Endereço</dt>
-            <dd>{siteConfig.endereco.rua} — {siteConfig.endereco.bairro}</dd>
-            <dd>{siteConfig.endereco.cidade} — {siteConfig.endereco.estado}, CEP {siteConfig.endereco.cep}</dd>
+            <dt class="font-semibold text-slate-900">Área de atendimento</dt>
+            <dd>Atendimento a domicílio em {cidade ?? siteConfig.endereco.cidade} — {siteConfig.endereco.estado} e região</dd>
             <dd class="mt-1">
               <a href={mapsLink} target="_blank" rel="noopener noreferrer" class="inline-flex min-h-11 items-center font-semibold text-primary-900 underline underline-offset-2 hover:text-primary-800">
                 Abrir no Google Maps
@@ -59,7 +58,21 @@ const mapsLink = `https://www.google.com/maps/search/?api=1&query=${encodeURICom
             <dt class="font-semibold text-slate-900">WhatsApp</dt>
             <dd>
               <a href={siteConfig.whatsappLink} target="_blank" rel="noopener noreferrer" class="inline-flex min-h-11 items-center text-primary-900 underline underline-offset-2 hover:text-primary-800">
-                {siteConfig.whatsapp}
+                Chamar no WhatsApp
+              </a>
+            </dd>
+          </div>
+        </div>
+
+        <div class="flex items-start gap-3">
+          <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="mt-0.5 h-5 w-5 flex-none text-primary-900">
+            <path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1L6.6 10.8Z"/>
+          </svg>
+          <div>
+            <dt class="font-semibold text-slate-900">Telefone</dt>
+            <dd>
+              <a href={siteConfig.telefoneLink} class="inline-flex min-h-11 items-center text-primary-900 underline underline-offset-2 hover:text-primary-800">
+                Ligar agora
               </a>
             </dd>
           </div>
