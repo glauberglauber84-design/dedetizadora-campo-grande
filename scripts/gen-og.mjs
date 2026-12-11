@@ -27,7 +27,7 @@ const svg = `<svg width="1200" height="630" xmlns="http://www.w3.org/2000/svg">
   <text x="80" y="340" font-family="Inter, Arial, sans-serif" font-size="76" font-weight="800" fill="#ffffff">Dedetizadora</text>
   <text x="80" y="420" font-family="Inter, Arial, sans-serif" font-size="76" font-weight="800" fill="#ffffff">Campo Grande</text>
   <text x="80" y="490" font-family="Inter, Arial, sans-serif" font-size="34" font-weight="500" fill="#c8e6c9">Controle de pragas em Campo Grande e região · MS</text>
-  <text x="80" y="560" font-family="Inter, Arial, sans-serif" font-size="26" font-weight="500" fill="#ffffff" opacity="0.85">WhatsApp: (67) 99999-9999</text>
+  <text x="80" y="560" font-family="Inter, Arial, sans-serif" font-size="26" font-weight="500" fill="#ffffff" opacity="0.85">Orçamento rápido pelo WhatsApp</text>
 </svg>`;
 
 // Sempre escreve o SVG como fallback

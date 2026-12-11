@@ -3,7 +3,9 @@ const whatsappMensagemPadrao = "Olá! Vim do site Dedetização em Campo Grande-
 
 export const siteConfig = {
   nome: "Dedetizadora Campo Grande",
-  whatsapp: "(67) 99910-0333",
+  // Número não aparece como texto no site (mesmo número em vários sites): só botões WhatsApp/ligar
+  telefoneLink: `tel:+${whatsappNumero}`,
+  whatsappNumero,
   whatsappMensagemPadrao,
   whatsappLink: `https://wa.me/${whatsappNumero}?text=${encodeURIComponent(whatsappMensagemPadrao)}`,
   // Empresa de área de atendimento: a equipe vai até o cliente, sem endereço aberto ao público.
@@ -13,6 +15,8 @@ export const siteConfig = {
   },
   corPrimaria: "#1b5e20",
   url: "https://dedetizacaocampograndems.com.br",
+  // Token público do Cloudflare Web Analytics, definido no ambiente de build.
+  cloudflareAnalyticsToken: import.meta.env.PUBLIC_CLOUDFLARE_ANALYTICS_TOKEN?.trim() ?? "",
   servicos: [
     { slug: "dedetizacao-residencial", label: "Dedetização Residencial", icone: "🏠", descricao: "Controle completo de pragas em casas e apartamentos.", imagem: "/images/servicos/dedetizacao-residencial.jpg" },
     { slug: "dedetizacao-comercial", label: "Dedetização Comercial", icone: "🏢", descricao: "Proteção para lojas, escritórios e estabelecimentos.", imagem: "/images/servicos/dedetizacao-comercial.jpg" },

@@ -1,0 +1,29 @@
+name: Conferir se o site atualizou
+# Abre o site de verdade e fica VERMELHO se a última versão não estiver no ar.
+# Roda após cada envio, após a publicação diária e uma vez por dia.
+on:
+  push:
+    branches: [master]
+  workflow_run:
+    workflows: ['Publicação diária de artigos']
+    types: [completed]
+  schedule:
+    - cron: '0 12 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: conferir-site
+  cancel-in-progress: true
+jobs:
+  conferir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: master
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/conferir-site.mjs
