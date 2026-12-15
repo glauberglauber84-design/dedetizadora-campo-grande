@@ -29,3 +29,11 @@ jobs:
           git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
           git commit --allow-empty -m "chore: publica artigo agendado para ${{ steps.agenda.outputs.hoje }}"
           git push
+      # Envios feitos pelo próprio GitHub não disparam outros workflows: manda construir daqui.
+      - name: Mandar a Cloudflare construir
+        if: steps.agenda.outputs.publicar == 'true'
+        env:
+          DEPLOY_HOOK_URL: ${{ secrets.DEPLOY_HOOK_URL }}
+        run: |
+          RESP=$(curl -sS -X POST "$DEPLOY_HOOK_URL")
+          echo "$RESP" | jq -e '.success == true' > /dev/null

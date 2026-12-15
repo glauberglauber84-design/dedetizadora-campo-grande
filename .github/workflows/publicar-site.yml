@@ -1,0 +1,24 @@
+name: Publicar site na Cloudflare
+# A ligação automática Cloudflare <-> GitHub parou de avisar sobre envios novos
+# (o site ficou 40 dias sem publicar). Por isso o próprio GitHub manda a Cloudflare
+# construir, usando um Deploy Hook (endereço que só serve para construir este site).
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: publicar-site
+  cancel-in-progress: false
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Mandar a Cloudflare construir e publicar
+        env:
+          DEPLOY_HOOK_URL: ${{ secrets.DEPLOY_HOOK_URL }}
+        run: |
+          RESP=$(curl -sS -X POST "$DEPLOY_HOOK_URL")
+          echo "$RESP" | jq -r '"build \(.result.build_uuid // "nenhum") status \(.result.status // "erro")"'
+          echo "$RESP" | jq -e '.success == true' > /dev/null
